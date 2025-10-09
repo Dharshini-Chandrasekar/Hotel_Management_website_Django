@@ -1,0 +1,466 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a Table - The Spice Route</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: url("{% static 'webpage/table_bg.png' %}") no-repeat center center fixed;
+      background-size: cover;
+    }
+    header {
+      background: linear-gradient(to right, #4b1e12 , #7b2e1e);
+      color: #fff;
+      padding: 0 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100px;
+      position: relative
+    }
+
+    .header-right,
+    .header-left {
+        flex: 1;
+        display: flex;
+        align-items: center;
+    }
+    .header-left {
+        justify-content: flex-start;
+    }
+    .header-right {
+        justify-content: flex-end;
+    }
+
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        justify-content: center;
+        flex: 2;
+    }
+    .header-btn {
+        background-color: #daa520;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: 600;
+        font-weight: 600;
+        border-radius: 6px;
+        transition: background-color 0.3sec ease, transform 0.2 ease;
+    }
+
+    .header-btn:hover {
+        background-color: #32cd32;
+        transform: translateY(-2px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo img {
+      height: 70px;
+      width: 70px;
+      border-radius: 50%;
+      transition: transform 0.4s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.1);
+    }
+
+    .logo .text-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo span {
+      font-size: 32px;
+      font-weight: bold;
+      font-family: 'Poppins', sans-serif;
+      color: #ffe4b5;
+      letter-spacing: 1.2px;
+    }
+
+    .logo h1 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #ffc285;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      margin-top: 4px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      animation: fadeInUp 0.7s ease-in;
+    }
+
+    .form-container {
+      background-color: #fff8f0;
+      padding: 40px 50px;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      width: 600px;
+      max-width: 90%;
+      transition: transform 0.4s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-4px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #6b2d1f;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #3d1a10;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid #d7b89c;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #ff7b00;
+      outline: none;
+      background-color: #fffaf0;
+    }
+
+    .error-msg {
+      color: red;
+      font-size: 13px;
+      display: none;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff6a00;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background-color: #d3d3d3;
+      cursor: not-allowed;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #e55c00;
+      transform: translateY(-2px);
+    }
+
+    .quote {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .quote marquee {
+      font-size: 20px;
+      color: #ffffff;
+      font-style: italic;
+      font-family: 'Georgia', serif;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    footer {
+      background-color: #4b1c1c;
+      color: white;
+      padding: 40px 20px;
+      margin-top: 80px;
+    }
+
+    footer h3 {
+      margin-bottom: 10px;
+      color: #f0dada;
+    }
+
+    footer p, footer a {
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 30px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-icons img {
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      font-size: 14px;
+      color: #ffcccb;
+    }
+
+    @keyframes waveText {
+      0%, 100% { transform: translateY(0px); }
+      25% { transform: translateY(-4px); }
+      50% { transform: translateY(0px); }
+      75% { transform: translateY(4px); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-container {
+        width: 100%;
+        padding: 30px;
+      }
+
+      .para p {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="{% url 'home' %}" class="header-btn">Home</a>
+  </div>
+
+  <div class="logo">
+    <img src="{% static 'webpage/logo.png' %}" alt="Logo" />
+    <div class="text-block">
+      <span>The Spice Route</span>
+      <h1>Genuine fine-dining experience awaits...</h1>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <a href="{% url 'cart' %}" class="header-btn">Orders</a>
+  </div>
+</header>
+
+
+<div class="container">
+  <div class="form-container">
+    <h2>Book a Table</h2>
+    <form id="bookingForm" method="POST" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" required />
+        <div class="error-msg" id="nameError">Full name is required.</div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required />
+        <div class="error-msg" id="emailError">Enter a valid email.</div>
+      </div>
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required />
+        <div class="error-msg" id="dateError">Select a valid future date.</div>
+      </div>
+      <div class="form-group">
+        <label for="time">Time</label>
+        <input type="time" id="time" name="time" required />
+        <div class="error-msg" id="timeError">Time is required.</div>
+      </div>
+      <div class="form-group">
+        <label for="table_number">Table Number</label>
+        <input type="text" id="table_number" name="table_number" required />
+        <div class="error-msg" id="tableError">Enter a valid table number.</div>
+      </div>
+      <button type="submit" id="submitBtn" disabled>Book Now</button>
+    </form>
+  </div>
+</div>
+
+<div class="quote">
+  <marquee behavior="scroll" direction="left">The only way to get rid of a temptation is to yield to it... 🍽️</marquee>
+</div>
+  <!-- FOOTER SECTION -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>About Us</h3>
+        <p>The Spice Route team is here to deliver authentic Indian flavors and warm hospitality. Let’s spice up your cravings.</p>
+        <p>📧 contact@spiceroute.in</p>
+        <p>📞 +91 98765 43210</p>
+        <div class="footer-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/twitter.png" alt="Twitter"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/facebook.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/linkedin.png" alt="LinkedIn"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/instagram-new.png" alt="Instagram"/></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Get In Touch</h3>
+        <p>📍 The Spice Route Restaurant,<br>
+        123 Spice Street,<br>
+        Chennai, Tamil Nadu – 600034</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'home' %}"> Home</a></p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'about' %}"> About Us</a></p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'menu' %}"> Menu</a></p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'contact' %}"> Contact</a></p>
+    
+      </div>
+
+      <div class="footer-column">
+        <h3>Our Services</h3>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Dine-In</p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Takeaway</p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Online Delivery</p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Event Catering</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      ©2025 The Spice Route. All Rights Reserved.
+    </div>
+  </footer>
+
+
+<script>
+  const form = document.getElementById("bookingForm");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const inputs = {
+    fullname: document.getElementById("fullname"),
+    email: document.getElementById("email"),
+    date: document.getElementById("date"),
+    time: document.getElementById("time"),
+    table_number: document.getElementById("table_number")
+  };
+
+  const errors = {
+    fullname: document.getElementById("nameError"),
+    email: document.getElementById("emailError"),
+    date: document.getElementById("dateError"),
+    time: document.getElementById("timeError"),
+    table_number: document.getElementById("tableError")
+  };
+
+  function validateForm() {
+    let isValid = true;
+    const today = new Date().toISOString().split("T")[0];
+
+    if (!inputs.fullname.value.trim()) {
+      errors.fullname.style.display = "block";
+      isValid = false;
+    } else {
+      errors.fullname.style.display = "none";
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(inputs.email.value.trim())) {
+      errors.email.style.display = "block";
+      isValid = false;
+    } else {
+      errors.email.style.display = "none";
+    }
+
+    if (!inputs.date.value || inputs.date.value < today) {
+      errors.date.style.display = "block";
+      isValid = false;
+    } else {
+      errors.date.style.display = "none";
+    }
+
+    if (!inputs.time.value) {
+      errors.time.style.display = "block";
+      isValid = false;
+    } else {
+      errors.time.style.display = "none";
+    }
+
+    if (!inputs.table_number.value.trim() || isNaN(inputs.table_number.value)) {
+      errors.table_number.style.display = "block";
+      isValid = false;
+    } else {
+      errors.table_number.style.display = "none";
+    }
+
+    submitBtn.disabled = !isValid;
+    return isValid;
+  }
+
+  form.addEventListener("input", validateForm);
+  form.addEventListener("submit", function (e) {
+    if (!validateForm()) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>

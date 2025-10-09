@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Account | The Spice Route</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #fffaf0;
+            color: #4b1e1e;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Navigation */
+        .header {
+            background-color: #801313;
+            color: #fff8e7;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #fff8e7;
+            text-decoration: none;
+            font-weight: bold;
+            background-color: transparent;
+            padding: 8px 15px;
+            border: 2px solid #fff8e7;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: #fff8e7;
+            color: #801313;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px 40px;
+            background: #fff2e6;
+            border-radius: 15px;
+            box-shadow: 0 0 18px rgba(128, 19, 19, 0.1);
+            animation: fadeIn 1s ease;
+        }
+
+        h2 {
+            color: #801313;
+            text-align: center;
+        }
+
+        .account-info {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #d4a3a3;
+            padding-bottom: 20px;
+        }
+
+        .account-info p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .cart-section {
+            margin-top: 40px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #d4a3a3;
+            padding: 15px 0;
+            animation: fadeInUp 0.4s ease-in-out;
+        }
+
+        .cart-item img {
+            height: 80px;
+            width: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #801313;
+        }
+
+        .cart-details {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .cart-details h4 {
+            color: #4b1e1e;
+            margin: 0 0 5px;
+        }
+
+        .cart-details p {
+            margin: 2px 0;
+            font-size: 15px;
+        }
+
+        .remove-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        .total-section {
+            text-align: right;
+            font-size: 20px;
+            color: #7b2f2f;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .order-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 30px;
+            background-color: #801313;
+            color: #fff8e7;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background-color: #5a0e0e;
+        }
+
+        .empty-cart {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 40px;
+            color: #a63a3a;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header Navigation -->
+<div class="header">
+    <h1>The Spice Route</h1>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Account Section -->
+    <div class="account-info">
+        <h2>Welcome, {{ user.name }}!</h2>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Gender:</strong> {{ user.gender }}</p>
+    </div>
+
+    <!-- Cart Section -->
+    <div class="cart-section">
+        <h2>Your Cart</h2>
+
+        {% if cart_items %}
+            {% for item in cart_items %}
+                <div class="cart-item">
+                    <img src="{{ item.image }}" alt="{{ item.item_name }}">
+                    <div class="cart-details">
+                        <h4>{{ item.item_name }}</h4>
+                        <p>Price: ₹{{ item.price }}</p>
+                    </div>
+                    <div class="action-column">
+                        <form action="{% url 'remove_from_cart' item.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="remove-btn">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="total-section">
+                Total: ₹{{ total }}
+            </div>
+
+            <form action="{% url 'confirm' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="order-btn">Confirm Order</button>
+            </form>
+        {% else %}
+            <p class="empty-cart">🛒 Your cart is empty. Start adding some delicious items!</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

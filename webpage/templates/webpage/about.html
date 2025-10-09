@@ -1,0 +1,305 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> About - The Spice Route</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background-color: #fffaf3;
+      color: #4b1e12;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #7a2f11;
+      color: #fff6ed;
+      animation: slideInDown 1s ease-in-out;
+      position: relative;
+      padding: 10px 30px;
+      text-align: center;
+    }
+
+    .header-content {
+      max-width: 100%;
+    }
+
+    .header-content h1 {
+      font-size: 40px;
+      margin: 0;
+
+    }
+
+    .header-content p {
+      font-size: 18px;
+      font-style: italic;
+      margin: 15px 0 0;
+    }
+
+    header a {
+      position: absolute;
+      top: 50px;
+      right: 50px;
+      padding: 10px 20px;
+      background-color:  #fffaf3;
+      color: #801313;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    header a:hover {
+      background-color: #0cbd62;
+    }
+
+
+
+    .section {
+      padding: 60px 80px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .section:nth-child(even) {
+      background-color: #fff2e6;
+    }
+
+    .section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #7a2f11;
+      position: relative;
+      display: inline-block;
+      animation: fadeSlideUp 1s ease-in-out;
+    }
+
+    .section h2::after {
+      content: "";
+      display: block;
+      height: 3px;
+      background-color: #7a2f11;
+      width: 80px;
+      margin-top: 5px;
+      transition: width 0.5s ease;
+    }
+
+    .section:hover h2::after {
+      width: 120px;
+    }
+
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .about-image {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.6s ease;
+    }
+
+    .about-image img:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .about-text {
+      flex: 2;
+      font-size: 18px;
+      color: #4b1e12;
+    }
+
+    footer {
+      background-color: #4b1c1c;
+      color: white;
+      padding: 50px 20px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    footer h3 {
+      color: #f0dada;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    footer p,
+    footer a {
+      font-size: 14px;
+      color: #ffffff;
+      line-height: 1.8;
+      text-decoration: none;
+    }
+
+    .footer-icons img {
+      margin-right: 12px;
+      margin-top: 10px;
+      vertical-align: middle;
+    }
+
+    .arrow {
+      color: #FFD700;
+      font-weight: bold;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #ffcccb;
+    }
+
+    @media screen and (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-column {
+        margin-bottom: 20px;
+      }
+
+      .footer-icons {
+        justify-content: center;
+      }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInDown {
+      0% { transform: translateY(-100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>About The Spice Route</h1>
+      <p>Unraveling the Essence of Taste and Tradition</p>
+    </div>
+    <a href="{% url 'home' %}">Home</a>
+  </header>
+
+  <section class="section">
+    <h2>Our Story</h2>
+    <div class="about-content">
+      <div class="about-image">
+        <img src="{% static 'webpage/interior.png' %}" alt="Interior View">
+      </div>
+      <div class="about-text">
+        <p>Established in the heart of the city, <strong>The Spice Route</strong> is a culinary tribute to the ancient spice trail that connected the East and the West. Each dish we serve is a story told through rich aromas, handpicked spices, and traditional recipes handed down through generations.</p>
+        <p>With a perfect blend of rustic charm and modern elegance, our restaurant is a haven for food lovers seeking authenticity and warmth. Whether it’s a quiet dinner, a family gathering, or a festive celebration — we serve more than food; we serve experiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Our Mission</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>We aim to deliver an immersive dining experience that delights the senses. From the first warm welcome to the last spoonful of dessert, we take pride in offering excellence in every bite. Our chefs craft each plate with love, passion, and precision to bring you the flavors of India and beyond.</p>
+        <p>We are committed to sustainable sourcing, community support, and exceptional service. At The Spice Route, you don’t just eat — you embark on a flavorful journey.</p>
+      </div>
+      <div class="about-image">
+        <img src="{% static 'webpage/chef.jpg' %}" alt="Our Chefs">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Come Visit Us</h2>
+    <div class="about-content">
+      <div class="about-image">
+        <img src="{% static 'webpage/exterior.png' %}" alt="Exterior View">
+      </div>
+      <div class="about-text">
+        <p>Located at a charming corner of the city, The Spice Route welcomes you with inviting aromas and an ambience that blends comfort and class. Enjoy our seasonal dishes, daily specials, and signature drinks that make every visit special.</p>
+        <p>Come as guests, leave as family. We can't wait to serve you soon!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>About Us</h3>
+        <p>The Spice Route team is here to deliver authentic Indian flavors and warm hospitality. Let’s spice up your cravings.</p>
+        <p>📧 contact@spiceroute.in</p>
+        <p>📞 +91 98765 43210</p>
+        <div class="footer-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/twitter.png" alt="Twitter" /></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/facebook.png" alt="Facebook" /></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/linkedin.png" alt="LinkedIn" /></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/instagram-new.png" alt="Instagram" /></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Get In Touch</h3>
+        <p>📍 The Spice Route Restaurant,<br>123 Spice Street,<br>Chennai, Tamil Nadu – 600034</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <p><span class="arrow">→</span> <a href="{% url 'home' %}">Home</a></p>
+        <p><span class="arrow">→</span> <a href="{% url 'about' %}">About Us</a></p>
+        <p><span class="arrow">→</span> <a href="{% url 'menu' %}">Menu</a></p>
+        <p><span class="arrow">→</span> <a href="{% url 'contact' %}">Contact</a></p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Our Services</h3>
+        <p><span class="arrow">→</span> Dine-In</p>
+        <p><span class="arrow">→</span> Takeaway</p>
+        <p><span class="arrow">→</span> Online Delivery</p>
+        <p><span class="arrow">→</span> Event Catering</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      ©2025 The Spice Route. All Rights Reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,418 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mexican Cuisine - The Spice Route</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdf6e3;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HEADER STYLES */
+    .header {
+      background: linear-gradient(to right, #800000, #a52a2a);
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header .logo img {
+      height: 60px;
+      width: 60px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .header .logo img:hover {
+      transform: rotate(-5deg) scale(1.1);
+    }
+
+    .header .title {
+      flex: 1;
+      text-align: center;
+    }
+
+    .header .title h1 {
+      font-size: 34px;
+      font-weight: bold;
+      margin: 0;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .header .title p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-style: italic;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .header-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-buttons a {
+      background-color: #a00000;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .header-buttons a:hover {
+      background-color: #0cbd62;
+      transform: scale(1.05);
+    }
+
+    .header-buttons a span {
+      background: #fff;
+      color: #800000;
+      padding: 2px 8px;
+      border-radius: 50%;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    /* CUISINE SECTION */
+    .cuisine-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .cuisine-card {
+      background: white;
+      width: 290px;
+      border-radius: 15px;
+      border: 2px solid #a52a2a; /* Added border with color */
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+      animation: slideUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+
+    .cuisine-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .cuisine-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .cuisine-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cuisine-content h3 {
+      margin: 0 0 10px;
+      color: #800000;
+    }
+
+    .cuisine-content p {
+      font-size: 0.95rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .cuisine-content a {
+      display: inline-block;
+      background-color: #800000;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .cuisine-content a:hover {
+      background-color: #a00000;
+      transform: scale(1.05);
+    }
+
+    .all-cuisines {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .all-cuisines h2 {
+      font-size: 24px;
+      color: #800000;
+      margin-bottom: 15px;
+    }
+
+    .all-cuisines-list a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #a00000;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .all-cuisines-list a:hover {
+      color: #0cbd62;
+    }
+
+    footer {
+      background-color: #4b1c1c;
+      color: white;
+      padding: 40px 20px;
+      margin-top: 80px;
+    }
+
+    footer h3 {
+      margin-bottom: 10px;
+      color: #f0dada;
+    }
+
+    footer p, footer a {
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 30px;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-icons img {
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      font-size: 14px;
+      color: #ffcccb;
+    }
+
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+
+      .header-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <img src="{% static 'webpage/logo.png' %}" alt="Logo">
+  </div>
+
+  <div class="title">
+    <h1>The Spice Route</h1>
+    <p>Discover our wide range of world cuisines</p>
+  </div>
+
+  <div class="header-buttons">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'contact' %}">Contact</a>
+    <a href="{% url 'logout' %}">Logout</a>
+    <a href="{% url 'cart' %}">
+      🛒 View Cart
+      <span>{{ request.session.cart|length|default:"0" }}</span>
+    </a>
+  </div>
+</div>
+
+<!-- Cuisine Cards -->
+<section class="cuisine-section">
+  {% comment %} Repeat this block for each cuisine {% endcomment %}
+  <div class="cuisine-card">
+    <img src="{% static 'webpage/indian.jpeg' %}" alt="Indian Cuisine">
+    <div class="cuisine-content">
+      <h3>Indian</h3>
+      <p>Spicy, vibrant, and bursting with bold flavors and rich traditions.</p>
+      <a href="{% url 'indian' %}">Explore Now</a>
+    </div>
+  </div>
+
+  <div class="cuisine-card">
+    <img src="{% static 'webpage/chinese.jpeg' %}" alt="Chinese Cuisine">
+    <div class="cuisine-content">
+      <h3>Chinese</h3>
+      <p>A perfect balance of sweet, sour, spicy, and umami in every bite.</p>
+      <a href="{% url 'chinese' %}">Explore Now</a>
+    </div>
+  </div>
+
+  <div class="cuisine-card">
+    <img src="{% static 'webpage/japanese.webp' %}" alt="Japanese Cuisine">
+    <div class="cuisine-content">
+      <h3>Japanese</h3>
+      <p>Elegant, seasonal, and pure—crafted with precision and harmony.</p>
+      <a href="{% url 'japanese' %}">Explore Now</a>
+    </div>
+  </div>
+
+  <div class="cuisine-card">
+    <img src="{% static 'webpage/mexican.webp' %}" alt="Mexican Cuisine">
+    <div class="cuisine-content">
+      <h3>Mexican</h3>
+      <p>Bold, earthy, and festive—flavors rooted in ancient culture.</p>
+      <a href="{% url 'mexican' %}">Explore Now</a>
+    </div>
+  </div>
+
+  <div class="cuisine-card">
+    <img src="{% static 'webpage/italian.webp' %}" alt="Italian Cuisine">
+    <div class="cuisine-content">
+      <h3>Italian</h3>
+      <p>Simple, rustic, and soulful—where quality ingredients shine.</p>
+      <a href="{% url 'italian' %}">Explore Now</a>
+    </div>
+  </div>
+
+  <div class="cuisine-card">
+    <img src="{% static 'webpage/spanish.webp' %}" alt="Spanish Cuisine">
+    <div class="cuisine-content">
+      <h3>Spanish</h3>
+      <p>Colorful, social, and full of zest—flavors that bring people together.</p>
+      <a href="{% url 'spanish' %}">Explore Now</a>
+    </div>
+  </div>
+
+  <div class="cuisine-card">
+    <img src="{% static 'webpage/all.webp' %}" alt="Multi Cuisine">
+    <div class="cuisine-content">
+      <h3>Multi-Cuisine</h3>
+      <p>Experience bold flavors, diverse cultures—all in one place.</p>
+      <a href="{% url 'all_cuisine' %}">Explore All</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Links -->
+<section class="all-cuisines">
+  <h2>Explore All Cuisines</h2>
+  <div class="all-cuisines-list">
+    <a href="{% url 'indian' %}">Indian</a>
+    <a href="{% url 'chinese' %}">Chinese</a>
+    <a href="{% url 'japanese' %}">Japanese</a>
+    <a href="{% url 'mexican' %}">Mexican</a>
+    <a href="{% url 'italian' %}">Italian</a>
+    <a href="{% url 'spanish' %}">Spanish</a>
+  </div>
+</section>
+  <!-- FOOTER SECTION -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>About Us</h3>
+        <p>The Spice Route team is here to deliver authentic Indian flavors and warm hospitality. Let’s spice up your cravings.</p>
+        <p>📧 contact@spiceroute.in</p>
+        <p>📞 +91 98765 43210</p>
+        <div class="footer-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/twitter.png" alt="Twitter"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/facebook.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/linkedin.png" alt="LinkedIn"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/25/ffffff/instagram-new.png" alt="Instagram"/></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Get In Touch</h3>
+        <p>📍 The Spice Route Restaurant,<br>
+        123 Spice Street,<br>
+        Chennai, Tamil Nadu – 600034</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'home' %}"> Home</a></p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'about' %}"> About Us</a></p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'menu' %}"> Menu</a></p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span><a href="{% url 'contact' %}"> Contact</a></p>
+    
+      </div>
+
+      <div class="footer-column">
+        <h3>Our Services</h3>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Dine-In</p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Takeaway</p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Online Delivery</p>
+        <p><span style="color: #FFD700; font-weight: bold;">→</span> Event Catering</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      ©2025 The Spice Route. All Rights Reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

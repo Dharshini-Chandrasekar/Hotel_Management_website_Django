@@ -1,0 +1,1087 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mexican Cuisine - The Spice Route</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdf6e3;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HEADER STYLES */
+    .header {
+      background: linear-gradient(to right, #800000, #a52a2a);
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header .logo img {
+      height: 60px;
+      width: 60px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .header .logo img:hover {
+      transform: rotate(-5deg) scale(1.1);
+    }
+
+    .header .title {
+      flex: 1;
+      text-align: center;
+    }
+
+    .header .title h1 {
+      font-size: 34px;
+      font-weight: bold;
+      margin: 0;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .header .title p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-style: italic;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .header-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-buttons a {
+      background-color: #a00000;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .header-buttons a:hover {
+      background-color: #0cbd62;
+      transform: scale(1.05);
+    }
+
+    .header-buttons a span {
+      background: #fff;
+      color: #800000;
+      padding: 2px 8px;
+      border-radius: 50%;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 30px;
+    }
+
+    .section h2 {
+      background-color: #800000;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .item-card {
+      background-color: white;
+      width: 230px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      border: 1px solid #ddd;
+      transition: transform 0.3s ease;
+    }
+
+    .item-card:hover {
+      transform: scale(1.03);
+    }
+
+    .item-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .item-card h3 {
+      margin: 10px 0 5px;
+      color: #800000;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .item-card p {
+      padding: 0 10px;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .price {
+      font-weight: bold;
+      margin: 10px 0;
+      font-size: 1rem;
+      color: #000;
+    }
+
+    .btn {
+      background-color: #800000;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      margin: 10px 0 15px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background-color: #a00000;
+    }
+    footer {
+      background-color: #800000;
+      color: #fff;
+      padding: 40px 200px 10px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      max-width: 1100px;
+      margin: auto;
+      text-align: left;
+    }
+    .footer-column {
+      flex: 1;
+      min-width: 220px;
+    }
+    .footer-column h3,
+    .footer-column h4 {
+      color: #f9dede;
+      margin-bottom: 12px;
+    }
+
+    .footer-column p,
+    .footer-column a {
+      font-size:15px;
+      color: #fff;
+      line-height: 1.6;
+      text-decoration: none;
+    }
+    .footer-column img {
+      width: 40px;
+      height: 40px;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .footer-logo {
+      margin-top: 10px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 10px;
+      border-top: 1px solid #f4dada;
+      font-size: 14px;
+      color: #ffdddd;
+    }
+    @media (max-width: 768px) {
+      .footer-cointainer {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-column {
+        margin-bottom: 20px;
+      }
+    }
+
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+
+      .header-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <img src="{% static 'webpage/logo.png' %}" alt="Logo">
+  </div>
+
+  <div class="title">
+    <h1>Mexican Cuisine</h1>
+    <p>Explore the rich & diverse flavors of Mexico</p>
+  </div>
+
+  <div class="header-buttons">
+    <a href="{% url 'home' %}"> Home</a>
+    <a href="{% url 'menu' %}"> Menu</a>
+    <a href="{% url 'logout' %}"> Logout</a>
+    <a href="{% url 'cart' %}">
+      🛒 View Cart
+      <span>{{ request.session.cart|length|default:"0" }}</span>
+    </a>
+  </div>
+</div>
+
+<!-- Starters section -->
+<div class="section">
+  <h2>Starters</h2>
+  <div class="menu-grid">
+    
+    <!-- Card 1 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Nachos with Cheese.jpeg' %}" alt="Nachos with Cheese ">
+      <h3>Nachos with Cheese</h3>
+      <p>Crunchy chips topped with melted cheese</p>
+      <p class="price">₹150</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Nachos with Cheese ">
+        <input type="hidden" name="price" value="150">
+        <input type="hidden" name="image" value="{% static 'webpage/Nachos with Cheese.jpeg' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Chicken Quesadilla.jpeg' %}" alt="Chicken Quesadilla">
+      <h3>Chicken Quesadilla</h3>
+      <p>Grilled tortilla filled with cheesy chicken</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Chicken Quesadilla">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Chicken Quesadilla.jpeg' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 3 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Guacamole & Chips.jpeg' %}" alt="Guacamole & Chips">
+      <h3>Guacamole & Chips</h3>
+      <p>Avocado dip with crispy tortilla chips</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Guacamole & Chips">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Guacamole & Chips.jpeg' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Elote.webp' %}" alt="Elote (Grilled Corn)">
+      <h3>Elote (Grilled Corn)</h3>
+      <p> Charred corn with cheese & spices</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Elote (Grilled Corn)">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Elote.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 5 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Jalapeño Poppers.jpeg' %}" alt="Jalapeño Poppers">
+      <h3>Jalapeño Poppers</h3>
+      <p> Stuffed and fried spicy jalapeños</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Jalapeño Poppers">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Jalapeño Poppers.jpeg' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Ceviche.webp' %}" alt="Ceviche">
+      <h3>Ceviche</h3>
+      <p>Marinated seafood with lime and herbs</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Ceviche">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Ceviche.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Tostadas.webp' %}" alt="Tostadas">
+      <h3>Tostadas</h3>
+      <p> Crispy tortillas with various toppings</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Tostadas">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Tostadas.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 8 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Fajita Veggies.webp' %}" alt="Fajita Veggies ">
+      <h3>Fajita Veggies </h3>
+      <p>  Sautéed bell peppers and onions</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Fajita Veggies">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Fajita Veggies.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Chicken Empanadas.webp' %}" alt="Chicken Empanadas  ">
+      <h3>Chicken Empanadas  </h3>
+      <p> Pastry pockets with spiced chicken</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Chicken Empanadas ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Chicken Empanadas.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 10-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Refried Bean Dip.webp' %}" alt="Refried Bean Dip  ">
+      <h3>Refried Bean Dip </h3>
+      <p>Creamy bean mash served warm</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Refried Bean Dip ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Refried Bean Dip.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+
+    <!-- Main course section -->
+<div class="section">
+  <h2>Main course</h2>
+  <div class="menu-grid">
+
+    <!-- Card 1-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Tacos.webp' %}" alt="Tacos (Soft/Hard)   ">
+      <h3>Tacos (Soft/Hard)</h3>
+      <p>Corn or flour shells with assorted fillings</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Tacos (Soft/Hard)">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Tacos.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 2-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Enchiladas.webp' %}" alt="Enchiladas ">
+      <h3>Enchiladas  </h3>
+      <p>Rolled tortillas baked in sauce</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Enchiladas ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Enchiladas.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 3-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Burrito Bowl.webp' %}" alt="Burrito Bowl ">
+      <h3>Burrito Bowl</h3>
+      <p>Rice, beans, veggies, and meat in a bowl</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Burrito Bowl">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Burrito Bowl.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 4-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Chimichangas.webp' %}" alt="Chimichangas ">
+      <h3>Chimichangas</h3>
+      <p> Fried stuffed tortilla wraps</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Chimichangas">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Chimichangas.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 5-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Chiles Rellenos.webp' %}" alt="Chiles Rellenos">
+      <h3>Chiles Rellenos</h3>
+      <p>  Cheese or meat-stuffed chilies</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Chiles Rellenos">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Chiles Rellenos.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 6-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Tamales.webp' %}" alt="Tamales ">
+      <h3>Tamales</h3>
+      <p> Corn dough filled & steamed in corn husks</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Tamales">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Tamales.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 7-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Chicken Tinga.webp' %}" alt="Chicken Tinga ">
+      <h3>Chicken Tinga </h3>
+      <p>Shredded chicken in smoky sauce</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Chicken Tinga   ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Chicken Tinga.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 8-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Carnitas.webp' %}" alt="Carnitas ">
+      <h3>Carnitas </h3>
+      <p>Slow-cooked crispy pork</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Carnitas  ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Carnitas.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 9-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Beef Barbacoa.webp' %}" alt="Beef Barbacoa">
+      <h3>Beef Barbacoa</h3>
+      <p> Tender beef in rich spices</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Beef Barbacoa ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Beef Barbacoa.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 10-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Quesabirria Tacos.webp' %}" alt="Quesabirria Tacos">
+      <h3>Quesabirria Tacos</h3>
+      <p>Cheesy beef tacos served with broth</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Quesabirria Tacos">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Quesabirria Tacos.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Sides section -->
+<div class="section">
+  <h2>Sides</h2>
+  <div class="menu-grid">
+
+     <!-- Card 1 -->
+    <div class="item-card">
+      <img src="{% static 'webpage/Mexican Rice.webp' %}" alt="Mexican Rice">
+      <h3>Mexican Rice</h3>
+      <p>  Fluffy tomato-flavored rice</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Mexican Rice">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Mexican Rice.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 2-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Refried Beans.webp' %}" alt="Refried Beans ">
+      <h3>Refried Beans </h3>
+      <p>Mashed and sautéed pinto beans</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Refried Beans ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Refried Beans.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 3-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Corn Salad.webp' %}" alt="Corn Salad">
+      <h3>Corn Salad</h3>
+      <p>Fresh corn with herbs and cheese</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Corn Salad">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Corn Salad.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 4-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Black Beans.webp' %}" alt="Black Beans ">
+      <h3>Black Beans </h3>
+      <p>Cooked and spiced whole black beans</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Black Beans ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Black Beans.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 5-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Salsa Roja.webp' %}" alt="Salsa Roja">
+      <h3>Salsa Roja</h3>
+      <p> Classic red tomato salsa</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Salsa Roja">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Salsa Roja.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+    
+    <!-- Card 6-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Pico de Gallo.webp' %}" alt="Pico de Gallo ">
+      <h3>Pico de Gallo </h3>
+      <p>Fresh tomato-onion-cilantro mix</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Pico de Gallo ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Pico de Gallo.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 7-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Sour Cream.webp' %}" alt="Sour Cream ">
+      <h3>Sour Cream </h3>
+      <p>  Tangy cream dip</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Sour Cream ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Sour Cream.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 8-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Avocado Slices.webp' %}" alt="Avocado Slices">
+      <h3>Avocado Slices</h3>
+      <p>Freshly sliced ripe avocados</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Avocado Slices">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Avocado Slices.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 9-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Cheese Dip.webp' %}" alt="Cheese Dip ">
+      <h3>Cheese Dip </h3>
+      <p>Melted cheesy sauce</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Cheese Dip ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Cheese Dip.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+    
+     <!-- Card 10-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Tortilla Chips.webp' %}" alt="Tortilla Chips">
+      <h3>Tortilla Chips</h3>
+      <p>Crunchy triangle corn chips</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Tortilla Chips">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Tortilla Chips.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    
+    <!-- Drinks section -->
+<div class="section">
+  <h2>Drinks</h2>
+  <div class="menu-grid">
+
+    <!-- Card 1-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Horchata.webp' %}" alt="Horchata ">
+      <h3>Horchata</h3>
+      <p> Sweet rice-milk drink with cinnamon</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Horchata ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Horchata.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 2-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Agua Fresca.webp' %}" alt="Agua Fresca">
+      <h3>Agua Fresca </h3>
+      <p>Refreshing fruit-infused water</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Agua Fresca">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Agua Fresca.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 3-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Margarita.webp' %}" alt="Margarita (Mocktail/Cocktail)">
+      <h3>Margarita (Mocktail/Cocktail)  </h3>
+      <p> Lime-based zesty drink</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Margarita (Mocktail/Cocktail)">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Margarita.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 4-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Mexican Hot Chocolate.webp' %}" alt="Mexican Hot Chocolate">
+      <h3>Mexican Hot Chocolate</h3>
+      <p>Cinnamon-flavored thick cocoa</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Mexican Hot Chocolate">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Mexican Hot Chocolate.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+       <!-- Dessert section -->
+<div class="section">
+  <h2>Dessert</h2>
+  <div class="menu-grid">
+
+  <!-- Card 1-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Churros.webp' %}" alt="Churros ">
+      <h3>Churros</h3>
+      <p>Fried dough sticks rolled in sugar</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Churros ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Churros.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 2-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Tres Leches Cake.webp' %}" alt="Tres Leches Cake">
+      <h3>Tres Leches Cake</h3>
+      <p> Soft cake soaked in 3 kinds of milk</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Tres Leches Cake">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Tres Leches Cake.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 3-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Flan.webp' %}" alt="Flan">
+      <h3>Flan</h3>
+      <p>Creamy caramel custard</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Flan">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Flan.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 4-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Sopapilla.webp' %}" alt="Sopapilla ">
+      <h3>Sopapilla </h3>
+      <p>Puffy fried dough with sugar & honey</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Sopapilla ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Sopapilla.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 5-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Arroz con Leche.webp' %}" alt="Arroz con Leche">
+      <h3>Arroz con Leche</h3>
+      <p> Creamy rice pudding</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Arroz con Leche">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Arroz con Leche.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 6-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Cajeta.webp' %}" alt="Cajeta ">
+      <h3>Cajeta </h3>
+      <p>Goat milk caramel spread</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Cajeta ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Cajeta.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 7-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Buñuelos.webp' %}" alt="Buñuelos ">
+      <h3>Buñuelos </h3>
+      <p>Crispy sweet fritters</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Buñuelos ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Buñuelos.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 8-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Mexican Wedding Cookies.webp' %}" alt="Mexican Wedding Cookies">
+      <h3>Mexican Wedding Cookies</h3>
+      <p>Buttery nutty sugar-dusted cookies</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Mexican Wedding Cookies">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Mexican Wedding Cookies.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 9-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Pan Dulce.webp' %}" alt="Pan Dulce  ">
+      <h3>Pan Dulce </h3>
+      <p>Colorful sweet bread rolls</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Pan Dulce  ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Pan Dulce.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Card 10-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Chocolate Tamales.webp' %}" alt="Chocolate Tamales ">
+      <h3>Chocolate Tamales </h3>
+      <p> Sweet tamales with chocolate filling</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Chocolate Tamales ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Chocolate Tamales.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+    <!-- Snacks section -->
+<div class="section">
+  <h2>Snacks</h2>
+  <div class="menu-grid">
+
+     <!-- Card 1-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Tortilla Wraps.webp' %}" alt="Tortilla Wraps ">
+      <h3>Tortilla Wraps </h3>
+      <p> Rolled tortillas with veggie or meat fillings</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Tortilla Wraps ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Tortilla Wraps.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+      <!-- Card 2-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Mini Tacos.webp' %}" alt="Mini Tacos">
+      <h3>Mini Tacos</h3>
+      <p>Small-sized tacos with assorted fillings</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Mini Tacos">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Mini Tacos.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+    
+     <!-- Card 3-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Corn Nacho Bites.webp' %}" alt="Corn Nacho Bites  ">
+      <h3>Corn Nacho Bites </h3>
+      <p> Bite-sized nacho chips with toppings</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Corn Nacho Bites ">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Corn Nacho Bites.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+
+     <!-- Card 4-->
+    <div class="item-card">
+      <img src="{% static 'webpage/Queso Fundido.webp' %}" alt="Queso Fundido">
+      <h3>Queso Fundido</h3>
+      <p>Gooey cheese dip with spicy topping</p>
+      <p class="price">₹40</p>
+      <form method="POST" action="{% url 'add_to_cart' %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="Queso Fundido">
+        <input type="hidden" name="price" value="40">
+        <input type="hidden" name="image" value="{% static 'webpage/Queso Fundido.webp' %}">
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+
+    
+  </div>
+</div>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>The Spice Route</h3>
+      <p>Bringing you the taste of India, one dish at a time 🇮🇳</p>
+      <img src="{% static 'webpage/logo.png' %}" alt="Logo" class="footer-logo">
+    </div>
+
+    <div class="footer-column">
+      <h4>Contact Us</h4>
+      <p><img src="{% static 'webpage/address_icon.jpeg' %}" alt=""> 123 Curry Lane, Chennai, India</p>
+      <p><img src="{% static 'webpage/phone_icon.webp' %}" alt=""> +91 98765 43210</p>
+      <p><img src="{% static 'webpage/email_icon.webp' %}" alt=""> support@spiceroute.com</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>Follow Us</h4>
+      <a href="https://www.instagram.com/seyasoft?igsh=a29jdDR2czRpeDQ3">
+        <img src="{% static 'webpage/instagram_icon.webp' %}" alt=""> Instagram
+      </a><br>
+      <a href="https://www.facebook.com/share/165sRvWMPu/">
+        <img src="{% static 'webpage/facebook_icon.webp' %}" alt=""> Facebook
+      </a><br>
+      <a href="https://twitter.com/seyasoftech/status/1461295238010392577">
+        <img src="{% static 'webpage/twitter_icon.webp' %}" alt=""> Twitter
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 The Spice Route. All rights reserved.
+  </div>
+</footer>
+
+
+</body>
+</html>

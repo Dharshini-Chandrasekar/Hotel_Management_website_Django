@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .confirmation-box {
+      background-color: #ffffff;
+      padding: 40px 60px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      animation: popUp 0.6s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .confirmation-box:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      color: #28a745;
+      margin-bottom: 18px;
+      animation: bounce 1.2s infinite alternate ease-in-out;
+    }
+
+    p {
+      color: #444;
+      margin-bottom: 25px;
+      font-size: 17px;
+    }
+
+    a {
+      text-decoration: none;
+      background-color: #007bff;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    a:hover {
+      background-color: #0056b3;
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popUp {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="confirmation-box">
+    <h1>🎉 Your order has been placed!</h1>
+    <p>Thank you for ordering with us. Your food is being prepared!</p>
+    <a href="{% url 'home' %}">Return to Home</a>
+  </div>
+
+  <!-- ✅ Confirmation Sound -->
+  <audio autoplay>
+    <source src="{% static 'webpage/confirmation.mpeg' %}" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</body>
+</html>
+
